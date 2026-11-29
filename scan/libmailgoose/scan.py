@@ -22,7 +22,7 @@ import spf
 import validators
 from checkdmarc.utils import query_dns
 
-from . import lax_record_query, ssl_check
+from . import lax_record_query, mta_sts_check, ssl_check
 from .logging import build_logger
 
 checkdmarc.utils.DNS_CACHE.max_age = 1
@@ -108,6 +108,7 @@ class DomainScanResult:
     warnings: List[str]
     domain_does_not_exist: bool
     spf_not_required_because_of_correct_dmarc: bool = False
+    mta_sts: Optional[mta_sts_check.MTASTSScanResult] = None
 
 
 @dataclass
@@ -135,11 +136,19 @@ class ScanResult:
     incoming_tls_status: Optional[IncomingTLSStatus] = None
 
     @property
+    def _mta_sts_is_checked_mechanism(self) -> bool:
+        # MTA-STS is optional, so a domain that doesn't use it isn't counted as having an incorrect mechanism.
+        mta_sts = self.domain.mta_sts if self.domain else None
+        return mta_sts is not None and not mta_sts.record_not_found and not mta_sts.could_not_be_tested
+
+    @property
     def num_checked_mechanisms(self) -> int:
         result = 0
         if self.domain:
             result += 2
             if self.domain.ssl:
+                result += 1
+            if self._mta_sts_is_checked_mechanism:
                 result += 1
         if self.dkim:
             result += 1
@@ -172,6 +181,9 @@ class ScanResult:
             # might be none in some cases
             if self.domain.ssl is not None:
                 mechanisms.append(self.domain.ssl)
+
+            if self._mta_sts_is_checked_mechanism:
+                mechanisms.append(self.domain.mta_sts)
 
         if self.dkim:
             mechanisms.append(self.dkim)
@@ -268,6 +280,7 @@ def scan_domain(
     fallback_to_hostname_as_mx_in_ssl_check: bool = True,
     exempt_cidrs: List[ipaddress.IPv4Network] = [],
     local_hostname: Optional[str] = None,
+    check_mta_sts: bool = True,
 ) -> DomainScanResult:
 
     envelope_domain = validate_and_sanitize_domain(envelope_domain)
@@ -345,6 +358,20 @@ def scan_domain(
     if not any([check_domain_exists(domain) for domain in domains_to_check]):
         domain_result.domain_does_not_exist = True
         return domain_result
+
+    # MTA-STS protects incoming mail, so there is nothing to check for domains that don't receive it.
+    if check_mta_sts and not parked:
+        mx_records = ssl_check.retrieve_MX_records(from_domain, nameservers=nameservers)
+        # RFC 7505 null MX: the domain doesn't receive mail
+        if not (len(mx_records) == 1 and mx_records[0][1] in [".", ""]):
+            domain_result.mta_sts = mta_sts_check.check_mta_sts(
+                from_domain,
+                mx_hosts=[mx for _, mx in mx_records],
+                ssl_result=domain_result.ssl,
+                nameservers=nameservers,
+                timeout=timeout,
+                exempt_cidrs=exempt_cidrs,
+            )
 
     try:
         spf_query = checkdmarc.spf.query_spf_record(

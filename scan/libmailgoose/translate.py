@@ -1616,6 +1616,141 @@ TRANSLATIONS = {
             f"{PLACEHOLDER} jest nieprawidłowy - zgodnie z RFC 9989 § 4.7 każda wartość może wystąpić co najwyżej raz; zamiast tego użyto wartości domyślnej fo=0.",
         ),
         ("IP is private, cannot scan", "Prywatny IP, nie może być przeskanowany"),
+        # MTA-STS messages
+        (
+            "MTA-STS (RFC 8461) lets a domain tell sending mail servers to deliver its mail only over "
+            "an encrypted connection to a server with a valid certificate. Without it, an attacker who "
+            "can intercept the traffic can make the sending server fall back to an unencrypted connection.",
+            "MTA-STS (RFC 8461) pozwala domenie poinformować wysyłające serwery pocztowe, że pocztę do niej należy "
+            "dostarczać wyłącznie szyfrowanym połączeniem do serwera z prawidłowym certyfikatem. Bez tego mechanizmu "
+            "atakujący, który może przechwytywać ruch, jest w stanie zmusić serwer wysyłający do użycia "
+            "nieszyfrowanego połączenia.",
+        ),
+        (
+            f"An SPF record was found at _mta-sts.{PLACEHOLDER} instead of an MTA-STS record. This usually means that "
+            "a wildcard record or a CNAME answers for the _mta-sts subdomain.",
+            f"W _mta-sts.{PLACEHOLDER} znaleziono rekord SPF zamiast rekordu MTA-STS. Zwykle oznacza to, że na "
+            "zapytania o subdomenę _mta-sts odpowiada rekord wieloznaczny (wildcard) lub CNAME.",
+        ),
+        (
+            "The MTA-STS DNS record couldn't be checked because of a DNS error.",
+            "Nie udało się sprawdzić rekordu DNS MTA-STS z powodu błędu DNS.",
+        ),
+        (
+            f"The MTA-STS record was found at {PLACEHOLDER}, but it must be located at _mta-sts.{PLACEHOLDER}.",
+            f"Rekord MTA-STS znaleziono w {PLACEHOLDER}, ale musi on znajdować się w _mta-sts.{PLACEHOLDER}.",
+        ),
+        (
+            f"There are multiple MTA-STS records at _mta-sts.{PLACEHOLDER}. Sending servers ignore the policy in "
+            "such a case, so please leave only one.",
+            f"W _mta-sts.{PLACEHOLDER} znajduje się wiele rekordów MTA-STS. W takim przypadku serwery wysyłające "
+            "ignorują politykę, dlatego prosimy zostawić tylko jeden.",
+        ),
+        (
+            f"The MTA-STS DNS record couldn't be retrieved: {PLACEHOLDER}",
+            f"Nie udało się pobrać rekordu DNS MTA-STS: {PLACEHOLDER}",
+        ),
+        (
+            f"The MTA-STS DNS record is invalid: {PLACEHOLDER}",
+            f"Rekord DNS MTA-STS jest nieprawidłowy: {PLACEHOLDER}",
+        ),
+        (
+            f"The MTA-STS DNS record exists, but {PLACEHOLDER} doesn't resolve, so sending servers can't "
+            "download the MTA-STS policy.",
+            f"Rekord DNS MTA-STS istnieje, ale nazwy {PLACEHOLDER} nie da się rozwiązać w DNS, więc serwery "
+            "wysyłające nie mogą pobrać polityki MTA-STS.",
+        ),
+        (
+            f"The HTTPS certificate of {PLACEHOLDER} is not valid, so sending servers will not "
+            f"accept the MTA-STS policy: {PLACEHOLDER}",
+            f"Certyfikat HTTPS dla {PLACEHOLDER} jest nieprawidłowy, więc serwery wysyłające nie zaakceptują "
+            f"polityki MTA-STS: {PLACEHOLDER}",
+        ),
+        (
+            f"Could not establish an HTTPS connection to {PLACEHOLDER}: {PLACEHOLDER}",
+            f"Nie udało się nawiązać połączenia HTTPS z {PLACEHOLDER}: {PLACEHOLDER}",
+        ),
+        (
+            f"Could not connect to {PLACEHOLDER} on port 443 to download the MTA-STS policy.",
+            f"Nie udało się połączyć z {PLACEHOLDER} na porcie 443, aby pobrać politykę MTA-STS.",
+        ),
+        (
+            f"Downloading the MTA-STS policy from {PLACEHOLDER} returned HTTP status "
+            f"{PLACEHOLDER}. Sending servers accept the policy only with HTTP status 200 and don't "
+            "follow redirects.",
+            f"Pobranie polityki MTA-STS z {PLACEHOLDER} zwróciło kod HTTP {PLACEHOLDER}. Serwery wysyłające "
+            "akceptują politykę tylko z kodem HTTP 200 i nie podążają za przekierowaniami.",
+        ),
+        (
+            f"The MTA-STS policy is served with Content-Type '{PLACEHOLDER}'. "
+            "RFC 8461 requires 'text/plain', and some sending servers reject other types.",
+            f"Polityka MTA-STS jest serwowana z nagłówkiem Content-Type '{PLACEHOLDER}'. RFC 8461 wymaga typu "
+            "'text/plain', a niektóre serwery wysyłające odrzucają inne typy.",
+        ),
+        (
+            "The MTA-STS policy is larger than 64 KiB, so sending servers may refuse to process it.",
+            "Polityka MTA-STS jest większa niż 64 KiB, więc serwery wysyłające mogą odmówić jej przetworzenia.",
+        ),
+        (
+            f"The MTA-STS policy is invalid: {PLACEHOLDER}",
+            f"Polityka MTA-STS jest nieprawidłowa: {PLACEHOLDER}",
+        ),
+        (
+            "The MTA-STS policy mode is 'none', which tells sending servers to stop applying the policy, "
+            "so MTA-STS doesn't protect your incoming mail.",
+            "Polityka MTA-STS ma tryb 'none', który informuje serwery wysyłające, że mają przestać stosować "
+            "politykę, więc MTA-STS nie chroni poczty przychodzącej.",
+        ),
+        (
+            "The MTA-STS policy is in 'testing' mode: sending servers still deliver mail when the connection "
+            "isn't secure, so MTA-STS doesn't protect your incoming mail yet. Switch the mode to 'enforce' "
+            "once you have verified that all your MX servers are listed in the policy and have valid certificates.",
+            "Polityka MTA-STS jest w trybie 'testing': serwery wysyłające nadal dostarczają pocztę, gdy połączenie "
+            "nie jest bezpieczne, więc MTA-STS jeszcze nie chroni poczty przychodzącej. Prosimy zmienić tryb na 'enforce' "
+            "po sprawdzeniu, że wszystkie serwery MX są wymienione w polityce i mają prawidłowe certyfikaty.",
+        ),
+        (
+            f"The MTA-STS policy max_age is {PLACEHOLDER} seconds. RFC 8461 recommends a value in the range "
+            "of weeks or more, because sending servers protect your mail only while they keep the policy cached.",
+            f"Wartość max_age polityki MTA-STS wynosi {PLACEHOLDER} s. RFC 8461 rekomenduje wartość rzędu tygodni "
+            "lub większą, ponieważ serwery wysyłające chronią pocztę tylko wtedy, gdy mają politykę zapisaną "
+            "w pamięci podręcznej.",
+        ),
+        (
+            f"The MX server {PLACEHOLDER} is not listed in the MTA-STS policy, so sending servers that support "
+            "MTA-STS will refuse to deliver mail to it.",
+            f"Serwer MX {PLACEHOLDER} nie jest wymieniony w polityce MTA-STS, więc serwery wysyłające obsługujące "
+            "MTA-STS odmówią dostarczenia do niego poczty.",
+        ),
+        (
+            f"The certificate of the MX server {PLACEHOLDER} is not valid, so sending servers that support "
+            "MTA-STS will refuse to deliver mail to it.",
+            f"Certyfikat serwera MX {PLACEHOLDER} jest nieprawidłowy, więc serwery wysyłające obsługujące "
+            "MTA-STS odmówią dostarczenia do niego poczty.",
+        ),
+        # MTA-STS messages from checkdmarc
+        (
+            f"Unknown MTA-STS tag {PLACEHOLDER} was ignored.",
+            f"Nieznany tag MTA-STS {PLACEHOLDER} został zignorowany.",
+        ),
+        (
+            f"The MTA-STS record has duplicate {PLACEHOLDER} tags. Only the first value is used.",
+            f"Rekord MTA-STS zawiera zduplikowane tagi {PLACEHOLDER}. Używana jest tylko pierwsza wartość.",
+        ),
+        (
+            f"Line {PLACEHOLDER}: Unknown key {PLACEHOLDER} was ignored.",
+            f"Linia {PLACEHOLDER}: nieznany klucz {PLACEHOLDER} został zignorowany.",
+        ),
+        (
+            f"Line {PLACEHOLDER}: Duplicate {PLACEHOLDER} key. Only the first value is used.",
+            f"Linia {PLACEHOLDER}: zduplikowany klucz {PLACEHOLDER}. Używana jest tylko pierwsza wartość.",
+        ),
+        (
+            "Unrelated TXT records were discovered and ignored. These should be removed, as some receivers "
+            f"may not expect to find unrelated TXT records at {PLACEHOLDER}",
+            "Znaleziono i zignorowano niezwiązane rekordy TXT. Należy je usunąć, ponieważ niektóre serwery "
+            f"mogą nie oczekiwać niezwiązanych rekordów TXT w {PLACEHOLDER}",
+        ),
     ],
 }
 
@@ -1710,6 +1845,19 @@ def _translate_domain_result(
                 result.warning = translate(result.warning, language, nonexistent_translation_handler)
             if result.additional_info:
                 result.additional_info = translate(result.additional_info, language, nonexistent_translation_handler)
+
+    if new_domain_result.mta_sts:
+        new_domain_result.mta_sts.errors = [
+            translate(error, language, nonexistent_translation_handler) for error in new_domain_result.mta_sts.errors
+        ]
+        new_domain_result.mta_sts.warnings = [
+            translate(warning, language, nonexistent_translation_handler)
+            for warning in new_domain_result.mta_sts.warnings
+        ]
+        new_domain_result.mta_sts.additional_info = [
+            translate(additional_info, language, nonexistent_translation_handler)
+            for additional_info in new_domain_result.mta_sts.additional_info
+        ]
 
     new_domain_result.warnings = [
         translate(warning, language, nonexistent_translation_handler) for warning in new_domain_result.warnings
