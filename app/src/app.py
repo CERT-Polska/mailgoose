@@ -138,8 +138,21 @@ async def check_email_results(request: Request, recipient_username: str) -> Resp
     return RedirectResponse(f"/check-results/{token}", status_code=302)
 
 
+def submit_domain_scan(request: Request, domain: str) -> Response:
+    client_ip = request.client.host if request.client else None
+    client_user_agent = request.headers.get("user-agent", None)
+
+    token = binascii.hexlify(os.urandom(32)).decode("ascii")
+    job_queue.enqueue(scan_domain_job, client_ip, client_user_agent, domain, token, job_id=token)
+
+    return RedirectResponse(f"/check-results/{token}", status_code=302)
+
+
 @app.get("/check-domain", response_class=HTMLResponse, include_in_schema=False)
-async def check_domain_form(request: Request) -> Response:
+async def check_domain_form(request: Request, domain: str = "") -> Response:
+    if domain.strip():
+        return submit_domain_scan(request, domain)
+
     return templates.TemplateResponse("check_domain.html", {"request": request})
 
 
@@ -150,13 +163,7 @@ async def check_domain_scan_get(request: Request) -> Response:
 
 @app.post("/check-domain/scan", response_class=HTMLResponse, include_in_schema=False)
 async def check_domain_scan_post(request: Request, domain: str = Form()) -> Response:
-    client_ip = request.client.host if request.client else None
-    client_user_agent = request.headers.get("user-agent", None)
-
-    token = binascii.hexlify(os.urandom(32)).decode("ascii")
-    job_queue.enqueue(scan_domain_job, client_ip, client_user_agent, domain, token, job_id=token)
-
-    return RedirectResponse(f"/check-results/{token}", status_code=302)
+    return submit_domain_scan(request, domain)
 
 
 @app.get("/check-results/{token}", response_class=HTMLResponse, include_in_schema=False)
