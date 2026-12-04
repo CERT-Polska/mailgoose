@@ -71,7 +71,7 @@ class Config:
         ] = decouple.config("SSL_CERTIFICATE_PATH", default=None)
         EXEMPT_INTERNAL_CIDRS: Annotated[
             List[str],
-            "A comma-separated list of CIDRs that will be exempted from the checks.",
+            "A comma-separated list of CIDRs that will additionally be blocklisted, besides local network.",
         ] = get_config("EXEMPT_INTERNAL_CIDRS", default="", cast=decouple.Csv(str))
 
     class UI:
