@@ -19,10 +19,10 @@ msgstr "Nukopijuota"
 msgid "Check domain"
 msgstr "Tikrinti domeną"
 
-#: app/templates/check_domain.html:12 app/templates/check_results.html:88
-#: app/templates/check_results.html:90 app/templates/check_results.html:92
-#: app/templates/check_results.html:213 app/templates/check_results.html:253
-#: app/templates/check_results.html:383
+#: app/templates/check_domain.html:12 app/templates/check_results.html:92
+#: app/templates/check_results.html:94 app/templates/check_results.html:96
+#: app/templates/check_results.html:217 app/templates/check_results.html:257
+#: app/templates/check_results.html:392 app/templates/check_results.html:448
 msgid "Domain"
 msgstr "Domenas"
 
@@ -91,27 +91,31 @@ msgstr "kontaktas"
 msgid "if the above didn't solve the problem."
 msgstr "jeigu tai neišsprendė problemos."
 
-#: app/templates/check_results.html:49
+#: app/templates/check_results.html:51
 msgid "incorrect configuration"
 msgstr "neteisinga konfiguracija"
 
-#: app/templates/check_results.html:51
+#: app/templates/check_results.html:53
 msgid "record couldn't be fully verified"
 msgstr "įrašas negali būti pilnai patvirtintas"
 
-#: app/templates/check_results.html:53
+#: app/templates/check_results.html:55
 msgid "couldn't be tested"
 msgstr ""
 
-#: app/templates/check_results.html:55
+#: app/templates/check_results.html:57
+msgid "not configured"
+msgstr ""
+
+#: app/templates/check_results.html:59
 msgid "configuration warnings"
 msgstr "konfiguracijos klaidos"
 
-#: app/templates/check_results.html:57
+#: app/templates/check_results.html:61
 msgid "correct configuration"
 msgstr "teisinga konfiguracija"
 
-#: app/templates/check_results.html:70
+#: app/templates/check_results.html:74
 msgid ""
 "Your mail server delivered this message to port 587 instead of port 25. "
 "Port 587 is intended for mail submission by e-mail clients. Mail servers "
@@ -123,34 +127,34 @@ msgstr ""
 "serveriai turėtų keistis laiškais per 25 prievadą. Rekomenduojame "
 "pataisyti pašto serverio konfigūraciją."
 
-#: app/templates/check_results.html:95
+#: app/templates/check_results.html:99
 msgid "e-mail sender verification mechanisms check results:"
 msgstr "pašto saugos testo rezultatai"
 
-#: app/templates/check_results.html:97
+#: app/templates/check_results.html:101
 msgid "E-mail sender verification mechanisms check results:"
 msgstr "pašto saugos testo rezultatai"
 
-#: app/templates/check_results.html:100
+#: app/templates/check_results.html:104
 msgid "SPF and DMARC"
 msgstr "SPF ir DMARC"
 
-#: app/templates/check_results.html:101
+#: app/templates/check_results.html:105
 msgid "DKIM"
 msgstr "DKIM"
 
-#: app/templates/check_results.html:102
+#: app/templates/check_results.html:106
 msgid "SPF, DMARC and DKIM"
 msgstr "SPF, DMARC ir DKIM"
 
-#: app/templates/check_results.html:109
+#: app/templates/check_results.html:113
 #, python-format
 msgid ""
 "The results you are viewing are older than %(age_threshold_minutes)s "
 "minutes."
 msgstr "Rezultatai kuriuos žiūrite yra senesni nei %(age_threshold_minutes)s min."
 
-#: app/templates/check_results.html:114
+#: app/templates/check_results.html:118
 #, python-format
 msgid ""
 "If you want to view up-to-date results, please <a "
@@ -159,69 +163,69 @@ msgstr ""
 "Jeigu norite pamatyti naujausius rezultatus, prašome <a "
 "href='%(rescan_url)s'>atlikti naują patikrinimą.</a>"
 
-#: app/templates/check_results.html:123
+#: app/templates/check_results.html:127
 msgid "Test date: "
 msgstr "Testo data: "
 
-#: app/templates/check_results.html:124
+#: app/templates/check_results.html:128
 #, python-format
 msgid "(e-mail message from %(date_str)s)"
 msgstr "(el-laiškas žinutė iš %(date_str)s)"
 
-#: app/templates/check_results.html:127
+#: app/templates/check_results.html:131
 msgid "To share check results, copy the following link:"
 msgstr "Jei norite pasidalinti patikrinimo rezultatais, nukopijuokite šią nuorodą:"
 
-#: app/templates/check_results.html:138
+#: app/templates/check_results.html:142
 msgid "Domain does not exist."
 msgstr ""
 
 # "link:"
-#: app/templates/check_results.html:151
+#: app/templates/check_results.html:155
 msgid "Check summary"
 msgstr "Patikrinimo rezultatai"
 
-#: app/templates/check_results.html:155
-msgctxt "zero"
-msgid "mechanisms"
-msgstr "mechanizmai"
-
-#: app/templates/check_results.html:157
-msgid "mechanism"
-msgstr "mechanizmas"
-
 #: app/templates/check_results.html:159
+msgctxt "zero"
 msgid "mechanisms"
 msgstr "mechanizmai"
 
 #: app/templates/check_results.html:161
+msgid "mechanism"
+msgstr "mechanizmas"
+
+#: app/templates/check_results.html:163
+msgid "mechanisms"
+msgstr "mechanizmai"
+
+#: app/templates/check_results.html:165
 msgid "out of"
 msgstr "iš"
 
-#: app/templates/check_results.html:164
+#: app/templates/check_results.html:168
 msgctxt "zero"
 msgid "configured"
 msgstr "sukonfigūruotas"
 
-#: app/templates/check_results.html:166
+#: app/templates/check_results.html:170
 msgctxt "singular"
 msgid "configured"
 msgstr "sukonfigūruotas"
 
-#: app/templates/check_results.html:168
+#: app/templates/check_results.html:172
 msgctxt "plural"
 msgid "configured"
 msgstr "sukonfigūruoti"
 
-#: app/templates/check_results.html:170
+#: app/templates/check_results.html:174
 msgid "without issues."
 msgstr "be klaidų."
 
-#: app/templates/check_results.html:187
+#: app/templates/check_results.html:191
 msgid "SPF: the record is optional"
 msgstr "SPF: įrašas neprivalomas"
 
-#: app/templates/check_results.html:191
+#: app/templates/check_results.html:195
 msgid ""
 "Because the DMARC record is configured correctly, the SPF record is not "
 "required. Sending e-mail messages from this domain without using the SPF "
@@ -232,7 +236,7 @@ msgstr ""
 "privalomas. Siunčiami pranešimai iš šio domeno nenaudojant SPF mechanizmą"
 " yra įmanomi - tokiu atveju žinutė turi turėti teisingą DKIM parašą."
 
-#: app/templates/check_results.html:198
+#: app/templates/check_results.html:202
 msgid ""
 "However, we recommend configuring an SPF record if possible (even if the "
 "domain is not used to send e-mails), because older mail servers may not "
@@ -246,90 +250,102 @@ msgstr ""
 " mechanizmų SPF, DKIM ir DMARC - kombinacija leidžia visiems serveriams "
 "tinkamai patikrinti el. pašto žinučių autentiškumą."
 
-#: app/templates/check_results.html:219 app/templates/check_results.html:224
-#: app/templates/check_results.html:264 app/templates/check_results.html:269
-#: app/templates/check_results.html:395
+#: app/templates/check_results.html:223 app/templates/check_results.html:228
+#: app/templates/check_results.html:268 app/templates/check_results.html:273
+#: app/templates/check_results.html:398 app/templates/check_results.html:460
 msgid "Record"
 msgstr "Įrašas"
 
-#: app/templates/check_results.html:224 app/templates/check_results.html:269
+#: app/templates/check_results.html:228 app/templates/check_results.html:273
 msgid "Records"
 msgstr "Įrašai"
 
-#: app/templates/check_results.html:233 app/templates/check_results.html:278
-#: app/templates/check_results.html:338 app/templates/check_results.html:400
+#: app/templates/check_results.html:237 app/templates/check_results.html:282
+#: app/templates/check_results.html:342 app/templates/check_results.html:416
+#: app/templates/check_results.html:465
 msgid "Warnings"
 msgstr "Įspėjimai"
 
-#: app/templates/check_results.html:234 app/templates/check_results.html:238
-#: app/templates/check_results.html:279 app/templates/check_results.html:283
-#: app/templates/check_results.html:291 app/templates/check_results.html:401
-#: app/templates/check_results.html:405 app/templates/check_results.html:413
+#: app/templates/check_results.html:238 app/templates/check_results.html:242
+#: app/templates/check_results.html:283 app/templates/check_results.html:287
+#: app/templates/check_results.html:295 app/templates/check_results.html:417
+#: app/templates/check_results.html:421 app/templates/check_results.html:430
+#: app/templates/check_results.html:466 app/templates/check_results.html:470
+#: app/templates/check_results.html:478
 msgid "none"
 msgstr "nėra"
 
-#: app/templates/check_results.html:237 app/templates/check_results.html:282
-#: app/templates/check_results.html:334 app/templates/check_results.html:404
+#: app/templates/check_results.html:241 app/templates/check_results.html:286
+#: app/templates/check_results.html:338 app/templates/check_results.html:420
+#: app/templates/check_results.html:469
 msgid "Errors"
 msgstr "Klaidos"
 
-#: app/templates/check_results.html:257
+#: app/templates/check_results.html:261
 msgid "record defined for:"
 msgstr ""
 
-#: app/templates/check_results.html:286 app/templates/check_results.html:342
-#: app/templates/check_results.html:408
+#: app/templates/check_results.html:290 app/templates/check_results.html:346
+#: app/templates/check_results.html:425 app/templates/check_results.html:473
 msgid "Additional information"
 msgstr ""
 
-#: app/templates/check_results.html:309
+#: app/templates/check_results.html:313
 msgid "Incoming mail"
 msgstr ""
 
-#: app/templates/check_results.html:314
+#: app/templates/check_results.html:318
 msgid "Preference"
 msgstr ""
 
-#: app/templates/check_results.html:316
+#: app/templates/check_results.html:320
 msgid "Server"
 msgstr ""
 
-#: app/templates/check_results.html:317
+#: app/templates/check_results.html:321
 msgid "Port"
 msgstr ""
 
-#: app/templates/check_results.html:318
+#: app/templates/check_results.html:322
 msgid "Result"
 msgstr ""
 
-#: app/templates/check_results.html:331
+#: app/templates/check_results.html:335
 msgid "Configuration valid"
 msgstr ""
 
-#: app/templates/check_results.html:356
+#: app/templates/check_results.html:360
 msgid "Outgoing mail"
 msgstr ""
 
-#: app/templates/check_results.html:362
+#: app/templates/check_results.html:366
 msgid "Your mail server delivered the test message over TLS."
 msgstr ""
 
-#: app/templates/check_results.html:364
+#: app/templates/check_results.html:368
 msgid "Your mail server delivered the test message without TLS."
 msgstr ""
 
-#: app/templates/check_results.html:366
+#: app/templates/check_results.html:370
 msgid ""
 "TLS support couldn't be tested - this instance is not configured with a "
 "TLS certificate, so the sender couldn't have used TLS even if they wanted"
 " to."
 msgstr ""
 
-#: app/templates/check_results.html:389
+#: app/templates/check_results.html:404
+msgid "Mode"
+msgstr ""
+
+#: app/templates/check_results.html:410
+msgid "Policy"
+msgstr ""
+
+#: app/templates/check_results.html:454
 msgid "Selector"
 msgstr ""
 
-#: app/templates/check_results.html:428
+#: app/templates/check_results.html:493
 msgid ""
 "To increase the chance that your configuration is interpreted by all "
 "e-mail servers correctly, we recommend fixing all errors and warnings."
@@ -338,7 +354,7 @@ msgstr ""
 "interpretuojama visų el. pašto serverių, mes rekomenduojame ištaisyti "
 "visas klaidas ir perspėjimus. "
 
-#: app/templates/check_results.html:436
+#: app/templates/check_results.html:501
 msgid ""
 "After fixing the issues, please rerun the scan - some problems can be "
 "detected only if earlier checks complete successfully."

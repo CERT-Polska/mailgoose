@@ -3,6 +3,9 @@ Features
 
 - checking **SPF** and **DMARC** configuration by providing a domain,
 - checking **SPF**, **DMARC** and **DKIM** configuration by sending a test e-mail,
+- checking the **MTA-STS** (RFC 8461) policy of the domain: the DNS record, the policy served at
+  ``https://mta-sts.<domain>/.well-known/mta-sts.txt``, whether all MX servers are listed in the policy
+  and, in ``enforce`` mode, whether their certificates are valid,
 - SSL support for incoming e-mails (please refer to ``SSL_CERTIFICATE_PATH`` and
   ``SSL_PRIVATE_KEY_PATH`` settings documentation in :doc:`user-guide/configuration` to learn how to set it up),
 - easy translation to a different language,
