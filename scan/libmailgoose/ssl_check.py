@@ -282,7 +282,7 @@ def validate_ssl(
 
     results = []
 
-    with ThreadPoolExecutor(max_workers=len(mx_records) * len(ports)) as executor:
+    with ThreadPoolExecutor(max_workers=min(20, len(mx_records) * len(ports))) as executor:
         futures = []
         for preference, mx in mx_records:
             ip = None
