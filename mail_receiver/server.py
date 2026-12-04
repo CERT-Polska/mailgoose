@@ -76,9 +76,8 @@ class RedisHandler(BaseMessageHandler):
 
                 key = get_key_from_username(rcpt_to_username)
 
-                if not REDIS.get(b'requested-' + key):
-                    LOGGER.info(
-                        "Not sending message: %s -> %s (%s bytes) to Redis, not requested")
+                if not REDIS.get(b"requested-" + key):
+                    LOGGER.info("Not sending message: %s -> %s (%s bytes) to Redis, not requested")
                     continue
 
                 LOGGER.info(
