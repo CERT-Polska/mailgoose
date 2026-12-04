@@ -30,7 +30,7 @@ class Config:
             "The messages sent to the system and stored in Redis expire in order to decrease the chance that "
             "Redis takes too much memory (the full scan logs are stored in a Postgres database). This variable "
             "controls how long they will be stored before they expire.",
-        ] = get_config("REDIS_MESSAGE_DATA_EXPIRY_SECONDS", cast=int, default=10 * 24 * 60 * 60)
+        ] = get_config("REDIS_MESSAGE_DATA_EXPIRY_SECONDS", cast=int, default=4 * 60 * 60)
         REDIS_URL: Annotated[
             str,
             "The URL used to connect to Redis, eg. `redis://redis:6379/0 <redis://redis:6379/0>`_ (the format is "
