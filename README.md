@@ -5,7 +5,7 @@
     </picture>
 </h1>
 
-Mailgoose is a web application that allows the users to check whether their SPF, DMARC and
+Mailgoose is a web application that allows the users to check whether their SPF, DMARC, SSL and
 DKIM configuration is set up correctly. CERT PL uses it to run
 <a href="https://bezpiecznapoczta.cert.pl/">bezpiecznapoczta.cert.pl</a>, an online service
 that helps Polish institutions to configure their domains to decrease the probability of successful
@@ -15,6 +15,14 @@ Under the hood, Mailgoose uses <a href="https://github.com/domainaware/checkdmar
 and <a href="https://launchpad.net/dkimpy/">dkimpy</a>, among others.
 
 ## [Quick Start 🔨](https://mailgoose.readthedocs.io/en/latest/quick-start.html) | [Docs 📚](https://mailgoose.readthedocs.io/en/latest/)
+
+## Known installations
+Multiple CSIRTs use Mailgoose to provide self-service portals for administrators to check whether
+SPF, DMARC, SSL and DKIM are configured properly in their domains:
+
+- Ireland: https://checkmail.ncsc.gov.ie/ and https://seiceailphoist.ncsc.gov.ie/
+- Lithuania: https://sauguspastas.nksc.lt/
+- Poland: https://bezpiecznapoczta.cert.pl/
 
 ## Features
 For an up-to-date list of features, please refer to [the documentation](https://mailgoose.readthedocs.io/en/latest/features.html).
