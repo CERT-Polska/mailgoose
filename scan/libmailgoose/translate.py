@@ -1646,7 +1646,7 @@ TRANSLATIONS = {
             f"The {PLACEHOLDER} value {PLACEHOLDER} is not a fully-qualified domain name ending in a valid top-level label (RFC 7208 § 12); "
             "receivers may treat it as a no-match (RFC 7208 § 4.8).",
             f"W dyrektywie '{PLACEHOLDER}' podano wartość '{PLACEHOLDER}', która nie jest w pełni kwalifikowaną nazwą domeny "
-            "zakończoną poprawnym TLD (RFC 7208 § 12); odbiorcy mogą ją traktować jako nieprawidłową (RFC 7208 § 4.8).",
+            "zakończoną poprawnym TLD (RFC 7208 § 12); odbiorcy mogą traktować ją jako brak dopasowania ('no-match', RFC 7208 § 4.8).",
         ),
         (
             f"{PLACEHOLDER} is not a valid {PLACEHOLDER} tag value (must be r or s); the default value r was used instead, "
