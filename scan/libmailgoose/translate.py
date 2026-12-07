@@ -1713,7 +1713,7 @@ TRANSLATIONS = {
             "(RFC 7208 section 4.5). Remove one of the two records.",
             f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekord CNAME wskazujący na {PLACEHOLDER}. Nazwa z rekordem CNAME nie może mieć innych "
             f"rekordów (RFC 1034 sekcja 3.6.2), więc to, który rekord SPF zostanie użyty przez odbiorcę, zależy od jego resolwera: "
-            f"rekord TXT w {PLACEHOLDER}, co nastąpi po śledzeniu rekordu CNAME - {PLACEHOLDER} publikuje {PLACEHOLDER} rekordów SPF, "
+            f"rekord TXT w {PLACEHOLDER}, co nastąpi po śledzeniu rekordu CNAME - {PLACEHOLDER} publikuje rekordy SPF w liczbie {PLACEHOLDER}, "
             "czyli odbiorca zwraca błąd permerror (RFC 7208 sekcja 4.5) - lub, jeśli oba rekordy zostaną zwrócone, tak samo jak "
             "w przypadku kilku rekordów SPF dla jednej nazwy, odbiorca zwraca błąd permerror (RFC 7208 sekcja 4.5). "
             "Usuń jeden z tych rekordów.",
