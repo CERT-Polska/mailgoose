@@ -1616,6 +1616,128 @@ TRANSLATIONS = {
             f"{PLACEHOLDER} jest nieprawidłowy - zgodnie z RFC 9989 § 4.7 każda wartość może wystąpić co najwyżej raz; zamiast tego użyto wartości domyślnej fo=0.",
         ),
         ("IP is private, cannot scan", "Prywatny IP, nie może być przeskanowany"),
+        (
+            "The redirect modifier was ignored because the record contains an all mechanism (RFC 7208 § 6.1).",
+            "Modyfikator 'redirect' został zignorowany, ponieważ rekord zawiera mechanizm 'all' (RFC 7208 § 6.1).",
+        ),
+        (
+            f"The unknown modifier {PLACEHOLDER} was ignored (RFC 7208 § 6).",
+            f"Nieznany modyfikator '{PLACEHOLDER}' został zignorowany (RFC 7208 § 6).",
+        ),
+        (
+            "Any text after the all mechanism other than an exp modifier or an RFC 6652 reporting modifier is ignored.",
+            "Każdy tekst po mechanizmie 'all' inny niż modyfikator 'exp' lub modyfikator raportowania określony w RFC 6652 jest ignorowany.",
+        ),
+        (
+            f"{PLACEHOLDER} must have a value",
+            f"Mechanizm '{PLACEHOLDER}' musi mieć wartość",
+        ),
+        (
+            f"{PLACEHOLDER} must have a value after the :",
+            f"Mechanizm '{PLACEHOLDER}' musi mieć wartość po znaku ':'",
+        ),
+        (
+            f"The SPF record for {PLACEHOLDER} is {PLACEHOLDER} bytes. RFC 7208 section 3.4 recommends keeping answers under about 450 bytes "
+            "so the whole DNS message fits in 512 bytes.",
+            f"Rekord SPF dla domeny {PLACEHOLDER} ma {PLACEHOLDER} B. RFC 7208 sekcja 3.4 zaleca, aby odpowiedzi miały mniej niż "
+            "około 450 B, tak aby cały komunikat DNS mieścił się w 512 bajtach.",
+        ),
+        (
+            f"The {PLACEHOLDER} value {PLACEHOLDER} is not a fully-qualified domain name ending in a valid top-level label (RFC 7208 § 12); "
+            "receivers may treat it as a no-match (RFC 7208 § 4.8).",
+            f"W dyrektywie '{PLACEHOLDER}' podano wartość '{PLACEHOLDER}', która nie jest w pełni kwalifikowaną nazwą domeny "
+            "zakończoną poprawnym TLD (RFC 7208 § 12); odbiorcy mogą traktować ją jako brak dopasowania ('no-match', RFC 7208 § 4.8).",
+        ),
+        (
+            f"{PLACEHOLDER} is not a valid {PLACEHOLDER} tag value (must be r or s); the default value r was used instead, "
+            "because RFC 9989 § 4.8 requires discarding an invalid value in favor of the default.",
+            f"'{PLACEHOLDER}' nie jest poprawną wartością tagu '{PLACEHOLDER}' (dozwolone są wyłącznie wartości 'r' lub 's'); "
+            "w zamian użyto wartości domyślnej 'r', ponieważ RFC 9989 § 4.8 wymaga odrzucenia nieprawidłowej wartości "
+            "na rzecz wartości domyślnej.",
+        ),
+        (
+            f"{PLACEHOLDER} is not a valid option for the DMARC {PLACEHOLDER} tag.",
+            f"'{PLACEHOLDER}' nie jest poprawną opcją tagu '{PLACEHOLDER}'.",
+        ),
+        (
+            f"fo={PLACEHOLDER} is invalid (the 0 and 1 values are mutually exclusive per RFC 9989 § 4.7); "
+            "the default value fo=0 was used instead.",
+            f"Wartość tagu fo ({PLACEHOLDER}) jest niepoprawna (wartości 0 i 1 są wzajemnie wykluczające się zgodnie z RFC 9989 § 4.7); "
+            "zamiast niej użyto wartości domyślnej fo=0.",
+        ),
+        (
+            f"{PLACEHOLDER} has both a TXT record and a CNAME record pointing to {PLACEHOLDER}. A name with a CNAME record must have no other "
+            f"records (RFC 1034 section 3.6.2), so which SPF record a receiver uses depends on its resolver: the TXT record at {PLACEHOLDER}, "
+            f"the SPF record at {PLACEHOLDER}, or, if both records are returned, the same as for several SPF records at one name, "
+            "where a receiver returns permerror (RFC 7208 section 4.5). Remove one of the two records.",
+            f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekord CNAME wskazujący na {PLACEHOLDER}. Nazwa z rekordem CNAME nie może mieć innych "
+            f"rekordów (RFC 1034 sekcja 3.6.2), więc to, który rekord SPF zostanie użyty przez odbiorcę, zależy od jego resolwera: "
+            f"rekord TXT w {PLACEHOLDER}, rekord SPF w {PLACEHOLDER} lub - jeśli oba rekordy zostaną zwrócone - tak samo jak w przypadku "
+            "kilku rekordów SPF dla jednej nazwy, odbiorca zwraca błąd permerror (RFC 7208 sekcja 4.5). Usuń jeden z tych rekordów.",
+        ),
+        (
+            f"{PLACEHOLDER} has both a TXT record and a CNAME record pointing to {PLACEHOLDER}. A name with a CNAME record must have no other "
+            f"records (RFC 1034 section 3.6.2), so which SPF record a receiver uses depends on its resolver: the TXT record at {PLACEHOLDER}, "
+            f"no SPF record at all, because {PLACEHOLDER} has none, or, if both records are returned, the same as for several SPF records "
+            "at one name, where a receiver returns permerror (RFC 7208 section 4.5). Remove one of the two records.",
+            f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekord CNAME wskazujący na {PLACEHOLDER}. Nazwa z rekordem CNAME nie może mieć innych "
+            f"rekordów (RFC 1034 sekcja 3.6.2), więc to, który rekord SPF zostanie użyty przez odbiorcę, zależy od jego resolwera: "
+            f"rekord TXT w {PLACEHOLDER}, brak jakiegokolwiek rekordu SPF, ponieważ {PLACEHOLDER} go nie ma, lub - jeśli oba rekordy "
+            "zostaną zwrócone - tak samo jak w przypadku kilku rekordów SPF dla jednej nazwy, odbiorca zwraca błąd permerror "
+            "(RFC 7208 sekcja 4.5). Usuń jeden z tych rekordów.",
+        ),
+        (
+            f"{PLACEHOLDER} has both a TXT record and a CNAME record pointing to {PLACEHOLDER}. A name with a CNAME record must have no other "
+            f"records (RFC 1034 section 3.6.2), so which DMARC record a receiver uses depends on its resolver: the TXT record at {PLACEHOLDER}, "
+            f"no DMARC record at all, because {PLACEHOLDER} has none, or, if both records are returned, the same as for several DMARC records "
+            "at one name, where a receiver discards them all (RFC 9989 section 4.10 step 2). Remove one of the two records.",
+            f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekord CNAME wskazujący na {PLACEHOLDER}. Nazwa z rekordem CNAME nie może mieć innych "
+            f"rekordów (RFC 1034 sekcja 3.6.2), więc to, który rekord DMARC zostanie użyty przez odbiorcę, zależy od jego resolwera: "
+            f"rekord TXT w {PLACEHOLDER}, brak jakiegokolwiek rekordu DMARC, ponieważ {PLACEHOLDER} go nie ma, lub - jeśli oba rekordy "
+            "zostaną zwrócone - tak samo jak w przypadku kilku rekordów DMARC dla jednej nazwy, odbiorca odrzuca je wszystkie "
+            "(RFC 9989 sekcja 4.10 krok 2). Usuń jeden z tych rekordów.",
+        ),
+        (
+            f"{PLACEHOLDER} has both a TXT record and {PLACEHOLDER} CNAME records ({PLACEHOLDER}). A name with a CNAME record must have no other "
+            f"records (RFC 1034 section 3.6.2), and an alias may have only one CNAME record (RFC 2181 section 10.1), so which SPF record "
+            "a receiver uses is unpredictable. Remove the CNAME records or the TXT record.",
+            f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekordy CNAME ({PLACEHOLDER}) wskazujące na {PLACEHOLDER}. Nazwa z rekordem CNAME "
+            f"nie może mieć innych rekordów (RFC 1034 sekcja 3.6.2), a alias może mieć tylko jeden rekord CNAME (RFC 2181 sekcja 10.1), "
+            "więc nie da się przewidzieć, który rekord SPF zostanie użyty przez odbiorcę. Usuń rekordy CNAME albo rekord TXT.",
+        ),
+        (
+            f"{PLACEHOLDER} has both a TXT record and a CNAME record pointing to {PLACEHOLDER}. A name with a CNAME record must have no other "
+            f"records (RFC 1034 section 3.6.2), so which SPF record a receiver uses depends on its resolver: the TXT record at {PLACEHOLDER}, "
+            f"whatever follows when {PLACEHOLDER} publishes {PLACEHOLDER} SPF records: a receiver returns permerror (RFC 7208 section 4.5), "
+            "or, if both records are returned, the same as for several SPF records at one name, where a receiver returns permerror "
+            "(RFC 7208 section 4.5). Remove one of the two records.",
+            f"{PLACEHOLDER} ma zarówno rekord TXT, jak i rekord CNAME wskazujący na {PLACEHOLDER}. Nazwa z rekordem CNAME nie może mieć innych "
+            f"rekordów (RFC 1034 sekcja 3.6.2), więc to, który rekord SPF zostanie użyty przez odbiorcę, zależy od jego resolwera: "
+            f"rekord TXT w {PLACEHOLDER}, co nastąpi po śledzeniu rekordu CNAME - {PLACEHOLDER} publikuje rekordy SPF w liczbie {PLACEHOLDER}, "
+            "czyli odbiorca zwraca błąd permerror (RFC 7208 sekcja 4.5) - lub, jeśli oba rekordy zostaną zwrócone, tak samo jak "
+            "w przypadku kilku rekordów SPF dla jednej nazwy, odbiorca zwraca błąd permerror (RFC 7208 sekcja 4.5). "
+            "Usuń jeden z tych rekordów.",
+        ),
+        (
+            f"[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:{PLACEHOLDER})",
+            f"Połączenie TLS/SSL zostało niespodziewanie zakończone{SKIP_PLACEHOLDER}",
+        ),
+        (
+            f"[SSL: DH_KEY_TOO_SMALL] dh key too small (_ssl.c:{PLACEHOLDER})",
+            f"Błąd SSL: zbyt mały klucz DH{SKIP_PLACEHOLDER}",
+        ),
+        (
+            f"[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:{PLACEHOLDER})",
+            f"Błąd SSL: niepoprawny numer wersji{SKIP_PLACEHOLDER}",
+        ),
+        (
+            f"({PLACEHOLDER}, b'{PLACEHOLDER}')",
+            f"Błąd SMTP o kodzie {PLACEHOLDER}: {PLACEHOLDER}",
+        ),
+        (
+            f'({PLACEHOLDER}, b"{PLACEHOLDER}")',
+            f"Błąd SMTP o kodzie {PLACEHOLDER}: {PLACEHOLDER}",
+        ),
     ],
 }
 
