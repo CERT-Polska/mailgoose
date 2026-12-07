@@ -1640,7 +1640,7 @@ TRANSLATIONS = {
             f"The SPF record for {PLACEHOLDER} is {PLACEHOLDER} bytes. RFC 7208 section 3.4 recommends keeping answers under about 450 bytes "
             "so the whole DNS message fits in 512 bytes.",
             f"Rekord SPF dla domeny {PLACEHOLDER} ma {PLACEHOLDER} B. RFC 7208 sekcja 3.4 zaleca, aby odpowiedzi miały mniej niż "
-            "około 450 bajtów, tak aby cały komunikat DNS mieścił się w 512 bajtach.",
+            "około 450 B, tak aby cały komunikat DNS mieścił się w 512 bajtach.",
         ),
         (
             f"The {PLACEHOLDER} value {PLACEHOLDER} is not a fully-qualified domain name ending in a valid top-level label (RFC 7208 § 12); "
