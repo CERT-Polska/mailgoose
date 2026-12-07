@@ -16,7 +16,7 @@ and <a href="https://launchpad.net/dkimpy/">dkimpy</a>, among others.
 
 ## Known deployments
 Multiple CSIRTs use Mailgoose to provide self-service portals for administrators to check whether
-SPF, DMARC, SSL and DKIM are configured properly in their domains:
+SPF, DMARC, SSL and DKIM mechanisms are configured properly in their domains:
 
 - Ireland: https://checkmail.ncsc.gov.ie/ and https://seiceailphoist.ncsc.gov.ie/
 - Lithuania: https://sauguspastas.nksc.lt/
