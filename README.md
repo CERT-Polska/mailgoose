@@ -14,7 +14,7 @@ and <a href="https://launchpad.net/dkimpy/">dkimpy</a>, among others.
 
 ## [Quick Start 🔨](https://mailgoose.readthedocs.io/en/latest/quick-start.html) | [Docs 📚](https://mailgoose.readthedocs.io/en/latest/)
 
-## 🌍 Trusted by national cybersecurity teams
+## Trusted by national cybersecurity teams
 
 Mailgoose is used by national CSIRTs across the world to run public self-service portals for administrators.
 
