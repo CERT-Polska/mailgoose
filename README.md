@@ -14,13 +14,15 @@ and <a href="https://launchpad.net/dkimpy/">dkimpy</a>, among others.
 
 ## [Quick Start 🔨](https://mailgoose.readthedocs.io/en/latest/quick-start.html) | [Docs 📚](https://mailgoose.readthedocs.io/en/latest/)
 
-## Known deployments
-Multiple national CSIRTs use Mailgoose to provide self-service portals that allow administrators to check whether
-SPF, DMARC, SSL, and DKIM are properly configured for their domains:
+## 🌍 Trusted by national cybersecurity teams
 
-- Ireland: https://checkmail.ncsc.gov.ie/ and https://seiceailphoist.ncsc.gov.ie/
-- Lithuania: https://sauguspastas.nksc.lt/
-- Poland: https://bezpiecznapoczta.cert.pl/
+Mailgoose is used by national CSIRTs across the world to run public self-service portals for administrators.
+
+- 🇮🇪 **Ireland (NCSC):** [checkmail.ncsc.gov.ie](https://checkmail.ncsc.gov.ie), [seiceailphoist.ncsc.gov.ie](https://seiceailphoist.ncsc.gov.ie)
+- 🇱🇹 **Lithuania (NKSC):** [sauguspastas.nksc.lt](https://sauguspastas.nksc.lt)
+- 🇵🇱 **Poland (CERT.pl):** [bezpiecznapoczta.cert.pl](https://bezpiecznapoczta.cert.pl)
+
+Do you run a mail service like this for your community? We'd love to hear from you.
 
 ## Features
 For an up-to-date list of features, please refer to [the documentation](https://mailgoose.readthedocs.io/en/latest/features.html).
