@@ -20,7 +20,7 @@ Mailgoose is used by national CSIRTs across the world to run public self-service
 
 - 🇮🇪 **Ireland (NCSC):** [checkmail.ncsc.gov.ie](https://checkmail.ncsc.gov.ie), [seiceailphoist.ncsc.gov.ie](https://seiceailphoist.ncsc.gov.ie)
 - 🇱🇹 **Lithuania (NKSC):** [sauguspastas.nksc.lt](https://sauguspastas.nksc.lt)
-- 🇵🇱 **Poland (CERT.pl):** [bezpiecznapoczta.cert.pl](https://bezpiecznapoczta.cert.pl)
+- 🇵🇱 **Poland (CERT PL):** [bezpiecznapoczta.cert.pl](https://bezpiecznapoczta.cert.pl)
 
 Do you run a mail service like this for your community? We'd love to hear from you.
 
