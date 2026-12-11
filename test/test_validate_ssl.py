@@ -1,8 +1,58 @@
+import io
 import ipaddress
 import unittest
 from unittest.mock import MagicMock, patch
 
-from libmailgoose.ssl_check import SSLEnum, test_ssl_tls, validate_ssl
+import dns.exception
+import dns.resolver
+from libmailgoose.ssl_check import (
+    SSLEnum,
+    retrieve_MX_records,
+    test_ssl_tls,
+    validate_ssl,
+)
+
+
+class MXLookupTestCase(unittest.TestCase):
+    @patch("libmailgoose.ssl_check.dns.resolver.resolve", side_effect=dns.exception.Timeout)
+    @patch("libmailgoose.ssl_check.dns.resolver.Resolver")
+    def test_mx_lookup_uses_configured_resolver(self, resolver_class: MagicMock, default_resolve: MagicMock) -> None:
+        resolver = resolver_class.return_value
+        record = MagicMock(preference=10)
+        record.exchange.to_text.return_value = "mx.example.com."
+        resolver.resolve.return_value = [record]
+
+        self.assertEqual(retrieve_MX_records("example.com", ["192.0.2.53"]), [(10, "mx.example.com")])
+        self.assertEqual(resolver.nameservers, ["192.0.2.53"])
+        resolver.resolve.assert_called_once_with("example.com", "MX")
+        default_resolve.assert_not_called()
+
+    @patch("libmailgoose.ssl_check.socket.gethostbyname", return_value="8.8.8.8")
+    @patch("libmailgoose.ssl_check.dns.resolver.resolve", side_effect=dns.exception.Timeout)
+    @patch("libmailgoose.ssl_check.test_ssl_tls")
+    @patch("libmailgoose.ssl_check.dns.resolver.Resolver")
+    def test_mx_timeout_is_reported_without_probing_smtp(
+        self, resolver_class: MagicMock, scan: MagicMock, default_resolve: MagicMock, system_lookup: MagicMock
+    ) -> None:
+        resolver_class.return_value.resolve.side_effect = dns.exception.Timeout
+
+        for fallback_to_hostname in (False, True):
+            with self.subTest(fallback_to_hostname=fallback_to_hostname):
+                result = validate_ssl("example.com", ["192.0.2.53"], 1.0, False, fallback_to_hostname)
+                self.assertIsNotNone(result)
+                assert result is not None
+                self.assertFalse(result.valid)
+                self.assertEqual(len(result.results), 1)
+                self.assertEqual(result.results[0].error, "DNS resolution error")
+                self.assertIsNone(result.results[0].port)
+        scan.assert_not_called()
+        default_resolve.assert_not_called()
+        system_lookup.assert_not_called()
+
+    @patch("libmailgoose.ssl_check.dns.resolver.Resolver")
+    def test_domain_without_mx_records(self, resolver_class: MagicMock) -> None:
+        resolver_class.return_value.resolve.side_effect = dns.resolver.NoAnswer
+        self.assertEqual(retrieve_MX_records("example.com"), [])
 
 
 class ValidateSSLExemptCidrsTestCase(unittest.TestCase):
@@ -202,7 +252,10 @@ class SMTPHostnameTestCase(unittest.TestCase):
     @patch("libmailgoose.ssl_check.socket.create_connection")
     def test_implicit_tls_emits_configured_hostname(self, connect, create_context, validate_tls):  # type: ignore
         tls_sock = create_context.return_value.wrap_socket.return_value.__enter__.return_value
-        tls_sock.recv.side_effect = [b"220 mx.example.com\r\n", b"250 OK\r\n", b"503 Already using TLS\r\n"]
+        tls_sock.recv.side_effect = [b"2", b"20 mx.example.com\r\n", b"250-mx.example.com\r\n250 SIZE 1024\r\n"]
+        tls_sock.makefile.return_value = io.BytesIO(
+            b"220 mx.example.com\r\n250-mx.example.com\r\n250 SIZE 1024\r\n503 Already using TLS\r\n"
+        )
 
         result = test_ssl_tls(
             "mx.example.com",
@@ -218,7 +271,8 @@ class SMTPHostnameTestCase(unittest.TestCase):
 
         self.assertIsNone(result["error"])
         connect.assert_called_once_with(("8.8.8.8", 465), timeout=5.0)
-        self.assertEqual(tls_sock.send.call_args_list[0].args, (b"EHLO scanner.example.com\r\n",))
+        self.assertEqual(tls_sock.method_calls[0].args, ("rb",))
+        self.assertEqual(tls_sock.sendall.call_args_list[0].args, (b"ehlo scanner.example.com\r\n",))
 
     @patch("libmailgoose.ssl_check.validate_tls_info")
     @patch("libmailgoose.ssl_check.ssl.create_default_context")
