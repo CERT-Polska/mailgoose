@@ -7,8 +7,10 @@ import smtplib
 import socket
 import ssl
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import closing
 from typing import Any, Dict, List, Optional, Tuple
 
+import dns.exception
 import dns.resolver
 
 
@@ -80,10 +82,10 @@ def retrieve_MX_records(domain: str, nameservers: Optional[List[str]] = None) ->
         resolver.nameservers = nameservers
 
     try:
-        answers = dns.resolver.resolve(domain, "MX")
+        answers = resolver.resolve(domain, "MX")
         mx_records = sorted([(int(r.preference), r.exchange.to_text()) for r in answers])
         return [(r[0], r[1].rstrip(".")) for r in mx_records]
-    except Exception:
+    except (dns.resolver.NoAnswer, dns.resolver.NXDOMAIN):
         return []
 
 
@@ -149,23 +151,24 @@ def test_ssl_tls(
                     result["connected"] = True
                     result["tls"] = True
                     validate_tls_info(tls_sock)
-                    tls_sock.send(b"EHLO %s\r\n" % (local_hostname or socket.getfqdn()).encode("ascii"))
-                    welcome_banner = tls_sock.recv(1024).decode()
-                    if "220" not in welcome_banner:
-                        raise SSLInternalError("No welcome banner received on implicit TLS connection")
-                    ehlo_response = tls_sock.recv(1024).decode()
-                    if "250" not in ehlo_response:
-                        raise SSLInternalError("No EHLO response received on implicit TLS connection")
+                    with closing(
+                        smtplib.SMTP(local_hostname=local_hostname or socket.getfqdn(), timeout=timeout)
+                    ) as smtp:
+                        smtp.sock = tls_sock
+                        welcome_code, _ = smtp.getreply()
+                        if welcome_code != 220:
+                            raise SSLInternalError("No welcome banner received on implicit TLS connection")
+                        ehlo_code, _ = smtp.ehlo()
+                        if ehlo_code != 250:
+                            raise SSLInternalError("No EHLO response received on implicit TLS connection")
 
-                    tls_sock.send(b"STARTTLS\r\n")
-                    starttls_response = tls_sock.recv(1024).decode()
-                    # should trigger an error since STARTTLS is not expected on implicit TLS ports
-                    if "220" in starttls_response:
-                        raise SSLInternalError(
-                            "Unexpected response to STARTTLS on implicit TLS connection (on implicit TLS connection, "
-                            "the STARTTLS command should fail, as the connection is already encrypted, so the server "
-                            "should respond with an error message)"
-                        )
+                        starttls_code, _ = smtp.docmd("STARTTLS")
+                        if starttls_code == 220:
+                            raise SSLInternalError(
+                                "Unexpected response to STARTTLS on implicit TLS connection (on implicit TLS connection, "
+                                "the STARTTLS command should fail, as the connection is already encrypted, so the server "
+                                "should respond with an error message)"
+                            )
         else:
             # STARTTLS — connect plain, then upgrade
             with smtplib.SMTP(ip, port, timeout=timeout, local_hostname=local_hostname) as smtp:
@@ -177,7 +180,7 @@ def test_ssl_tls(
 
                 result["connected"] = True
                 smtp.ehlo()
-                ehlo_response = smtp.ehlo_resp.decode() if smtp.ehlo_resp else None  # type: ignore
+                ehlo_response = smtp.ehlo_resp.decode() if smtp.ehlo_resp else None
                 if not ehlo_response:
                     raise SSLInternalError("No EHLO response received before STARTTLS")
 
@@ -186,7 +189,7 @@ def test_ssl_tls(
                     smtp.starttls(context=context)
 
                     smtp.ehlo()
-                    ehlo_response = smtp.ehlo_resp.decode() if smtp.ehlo_resp else None  # type: ignore
+                    ehlo_response = smtp.ehlo_resp.decode() if smtp.ehlo_resp else None
                     if not ehlo_response:
                         raise SSLInternalError("No EHLO response received after STARTTLS")
 
@@ -241,7 +244,14 @@ def validate_ssl(
         587: SSLEnum.STARTTLS,
     }
 
-    mx_records: List[Tuple[Optional[int], str]] = retrieve_MX_records(host, nameservers=nameservers)
+    try:
+        mx_records = retrieve_MX_records(host, nameservers=nameservers)
+    except dns.exception.DNSException:
+        return SSLScanResult(
+            valid=False,
+            warnings=False,
+            results=[SSLMXScanResult(preference=None, mx=host, port=None, error="DNS resolution error")],
+        )
 
     # RFC 7505 null MX set for preference 0, exchange ".", should not check SSL as there are no MX to check
     if len(mx_records) == 1 and mx_records[0][0] == 0 and mx_records[0][1] in [".", ""]:
