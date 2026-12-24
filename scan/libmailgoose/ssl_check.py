@@ -88,9 +88,13 @@ def retrieve_MX_records(domain: str, nameservers: Optional[List[str]] = None) ->
 
 
 def check_cert_name(cn: str, hostname: str) -> bool:
+    cn = cn.lower().rstrip(".")
+    hostname = hostname.lower().rstrip(".")
     if cn.startswith("*."):
-        return hostname.endswith(cn[1:])
-    return cn.lower() == hostname.lower()
+        # A wildcard stands for exactly one label (RFC 6125 section 6.4.3), as senders check it.
+        label, _, parent = hostname.partition(".")
+        return bool(label) and parent == cn[2:]
+    return cn == hostname
 
 
 def check_cert_hostnames(cert: Dict[str, Any], hostname: str) -> bool:
