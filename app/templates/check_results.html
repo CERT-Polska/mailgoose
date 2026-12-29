@@ -27,7 +27,7 @@
     <div class="card-header
             {% if not data.valid %}
                 text-danger
-            {% elif data.record_could_not_be_fully_validated or data.could_not_be_tested %}
+            {% elif data.record_could_not_be_fully_validated or data.could_not_be_tested or data.not_configured %}
                 text-disabled
             {% elif data.warnings %}
                 text-warning-dark
@@ -39,6 +39,8 @@
             <i class="bi bi-x-square"></i>
         {% elif data.record_could_not_be_fully_validated or data.could_not_be_tested %}
             <i class="bi bi-question-circle"></i>
+        {% elif data.not_configured %}
+            <i class="bi bi-dash-circle"></i>
         {% elif data.warnings %}
             <i class="bi bi-exclamation-triangle"></i>
         {% else %}
@@ -51,6 +53,8 @@
             {% trans %}record couldn't be fully verified{% endtrans %}
         {% elif data.could_not_be_tested %}
             {% trans %}couldn't be tested{% endtrans %}
+        {% elif data.not_configured %}
+            {% trans %}not configured{% endtrans %}
         {% elif data.warnings %}
             {% trans %}configuration warnings{% endtrans %}
         {% else %}
@@ -372,6 +376,67 @@
                         </div>
                     {% endif %}
 
+                    {% if result.domain.mta_sts %}
+                        <div class="card p-1 bg-light border rounded-3 mb-3">
+                            {{ card_header("MTA-STS", {
+                                "valid": result.domain.mta_sts.valid,
+                                "warnings": result.domain.mta_sts.warnings,
+                                "could_not_be_tested": result.domain.mta_sts.could_not_be_tested,
+                                "not_configured": result.domain.mta_sts.record_not_found,
+                            }) }}
+                            <div class="card-body">
+                                <table class="table">
+                                    <tbody>
+                                        {% if from_domain %}
+                                            <tr>
+                                                <td class="label">{% trans %}Domain{% endtrans %}</td>
+                                                <td><code>{{ from_domain }}</code></td>
+                                            </tr>
+                                        {% endif %}
+                                        {% if result.domain.mta_sts.record %}
+                                            <tr>
+                                                <td class="label">{% trans %}Record{% endtrans %}</td>
+                                                <td><code>{{ result.domain.mta_sts.record }}</code></td>
+                                            </tr>
+                                        {% endif %}
+                                        {% if result.domain.mta_sts.mode %}
+                                            <tr>
+                                                <td class="label">{% trans %}Mode{% endtrans %}</td>
+                                                <td><code>{{ result.domain.mta_sts.mode }}</code></td>
+                                            </tr>
+                                        {% endif %}
+                                        {% if result.domain.mta_sts.policy %}
+                                            <tr>
+                                                <td class="label">{% trans %}Policy{% endtrans %}</td>
+                                                <td><pre class="mb-0"><code>{{ result.domain.mta_sts.policy }}</code></pre></td>
+                                            </tr>
+                                        {% endif %}
+                                        {% if not result.domain.mta_sts.record_not_found %}
+                                            <tr>
+                                                <td class="label">{% trans %}Warnings{% endtrans %}</td>
+                                                <td>{% if result.domain.mta_sts.warnings %}{{ render_problems(result.domain.mta_sts.warnings) }}{% else %}{% trans %}none{% endtrans %}{% endif %}</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="label">{% trans %}Errors{% endtrans %}</td>
+                                                <td>{% if result.domain.mta_sts.errors %}{{ render_problems(result.domain.mta_sts.errors) }}{% else %}{% trans %}none{% endtrans %}{% endif %}</td>
+                                            </tr>
+                                        {% endif %}
+                                        <tr>
+                                            <td class="label">{% trans %}Additional information{% endtrans %}</td>
+                                            <td>
+                                                {% if result.domain.mta_sts.additional_info %}
+                                                    {{ render_problems(result.domain.mta_sts.additional_info) }}
+                                                {% else %}
+                                                    {% trans %}none{% endtrans %}
+                                                {% endif %}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    {% endif %}
+
                     {% if result.dkim %}
                         <div class="card p-1 bg-light border rounded-3 mb-3">
                             {{ card_header("DKIM", result.dkim) }}
@@ -420,10 +485,10 @@
                         </div>
                     {% endif %}
 
-                    {% if result.domain.spf.warnings or result.domain.spf.errors or result.domain.dmarc.warnings or result.domain.dmarc.errors or result.dkim.warnings or result.dkim.errors or not result.domain.ssl.valid %}
+                    {% if result.domain.spf.warnings or result.domain.spf.errors or result.domain.dmarc.warnings or result.domain.dmarc.errors or result.dkim.warnings or result.dkim.errors or not result.domain.ssl.valid or result.domain.mta_sts.warnings or result.domain.mta_sts.errors %}
                         <div class="card border rounded-3 mb-3">
                             <div class="card-body">
-                                {% if result.domain.spf.warnings or result.domain.dmarc.warnings or result.dkim.warnings %}
+                                {% if result.domain.spf.warnings or result.domain.dmarc.warnings or result.dkim.warnings or result.domain.mta_sts.warnings %}
                                     <p>
                                         {% trans trimmed %}
                                             To increase the chance that your configuration is interpreted by all e-mail servers correctly,

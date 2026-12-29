@@ -48,6 +48,19 @@ class APITestCase(BaseTestCase):
                             "warnings": False,
                             "valid": False,
                         },
+                        "mta_sts": {
+                            "valid": True,
+                            "errors": [],
+                            "warnings": [],
+                            "additional_info": [
+                                "MTA-STS (RFC 8461) lets a domain tell sending mail servers to deliver its mail only "
+                                "over an encrypted connection to a server with a valid certificate. Without it, an "
+                                "attacker who can intercept the traffic can make the sending server fall back to an "
+                                "unencrypted connection."
+                            ],
+                            "record_not_found": True,
+                            "could_not_be_tested": False,
+                        },
                     },
                 },
             },
