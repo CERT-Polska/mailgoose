@@ -650,10 +650,24 @@ def scan_domain(
     return domain_result
 
 
+def _dkim_signature_index(verifier: dkim.DKIM, domain: str) -> int:
+    # Count even malformed signatures so the index matches dkimpy's header order.
+    signatures = (value for name, value in verifier.headers if name.lower() == b"dkim-signature")
+    for index, value in enumerate(signatures):
+        try:
+            tags = dkim.util.parse_tag_value(value)
+        except dkim.util.InvalidTagValueList:
+            continue
+        if tags.get(b"d", b"").lower() == domain.lower().encode("ascii"):
+            return index
+    raise dkim.DKIMException("No DKIM signature found for the selected domain")
+
+
 def scan_dkim(
     message: bytes,
     message_parsed: EmailMessage,
     dkim_implementation_mismatch_callback: Optional[Callable[[bytes, bool, bool], None]] = None,
+    dkim_domain: Optional[str] = None,
 ) -> DKIMScanResult:
     if "dkim-signature" not in message_parsed:
         return DKIMScanResult(
@@ -674,7 +688,8 @@ def scan_dkim(
         # We don't call dkim.verify() directly because it would catch dkim.DKIMException
         # for us, thus not allowing to translate the message.
         d = dkim.DKIM(message)
-        signature_tags, _, _ = d.verify_headerprep()
+        index = _dkim_signature_index(d, dkim_domain) if dkim_domain else 0
+        signature_tags, _, _ = d.verify_headerprep(idx=index)
 
         LOGGER.info("DKIM signature tags: %s", repr(signature_tags))
         if b"l" in signature_tags or "l" in signature_tags:
@@ -724,7 +739,7 @@ def scan_dkim(
             elif keytype == b"ed25519":
                 additional_info.append("The public key used is an Ed25519 (elliptic curve) key.")
 
-        dkimpy_valid = d.verify()
+        dkimpy_valid = d.verify(idx=index, dnsfunc=dkim.dnsplug.get_txt)
 
         LOGGER.info(
             "DKIM libraries opinion: dkimpy=%s, opendkim=%s",
@@ -818,6 +833,7 @@ def scan(
             scan_dkim(
                 message=message,
                 message_parsed=message_parsed,
+                dkim_domain=dkim_domain,
                 dkim_implementation_mismatch_callback=dkim_implementation_mismatch_callback,
             )
             if message and message_parsed
