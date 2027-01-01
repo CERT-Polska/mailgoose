@@ -4,9 +4,8 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import dkim
-from nacl.signing import SigningKey
-
 from libmailgoose.scan import scan, scan_dkim
+from nacl.signing import SigningKey  # type: ignore
 
 
 class DKIMTestCase(TestCase):
@@ -16,7 +15,7 @@ class DKIMTestCase(TestCase):
         message = b"From: user@example.org\r\nSubject: Test\r\n\r\nBody\r\n"
 
         def sign(domain: bytes, valid: bool) -> bytes:
-            return dkim.sign(
+            return dkim.sign(  # type: ignore
                 message if valid else message + b"Different body\r\n",
                 b"test",
                 domain,
